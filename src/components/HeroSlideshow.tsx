@@ -1,9 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import heroMain from "@/assets/hero-main.jpg";
-import model1 from "@/assets/model-1.png";
-import model2 from "@/assets/model-2.png";
 
 const VIDEO_EXTENSIONS = [".mp4", ".webm", ".mov", ".avi", ".mkv"];
 
@@ -12,36 +9,18 @@ const isVideo = (url: string) => {
   return VIDEO_EXTENSIONS.some((ext) => lower.endsWith(ext));
 };
 
-interface GalleryImage {
-  id: string;
-  image_url: string;
-  title: string | null;
-  display_order: number;
+interface Slide {
+  image: string;
+  tagline: string;
 }
-
-const FALLBACK_SLIDES = [
-  {
-    image: heroMain,
-    tagline: "EACH SUIT IS CUT TO YOUR PRECISE MEASUREMENTS AND PERFECTED BY HAND.",
-  },
-  {
-    image: model1,
-    tagline: "CRAFTED FOR THE DISTINGUISHED GENTLEMAN.",
-  },
-  {
-    image: model2,
-    tagline: "WHERE TRADITION MEETS MODERN ELEGANCE.",
-  },
-];
 
 const HeroSlideshow = () => {
   const [current, setCurrent] = useState(0);
-  const [slides, setSlides] = useState(FALLBACK_SLIDES);
+  const [slides, setSlides] = useState<Slide[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     const fetchImages = async () => {
-      // Fetch hero section images from site_sections
       const { data: sections } = await supabase.from("site_sections").select("id").eq("section_key", "hero_slider").single();
       if (!sections) return;
       const { data, error } = await supabase
@@ -53,9 +32,9 @@ const HeroSlideshow = () => {
 
       if (!error && data && data.length > 0) {
         setSlides(
-          data.map((img: any, i: number) => ({
+          data.map((img: any) => ({
             image: img.image_url,
-            tagline: img.alt_text || FALLBACK_SLIDES[i % FALLBACK_SLIDES.length].tagline,
+            tagline: img.alt_text || "",
           }))
         );
       }
