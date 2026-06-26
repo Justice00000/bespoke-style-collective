@@ -61,11 +61,11 @@ const HeroSlideshow = () => {
   }, [next]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="absolute inset-0 overflow-hidden bg-background">
       {/* Slides */}
       {slides.map((slide, i) => (
         <div
-          key={i}
+          key={slide.image}
           className="absolute inset-0 transition-opacity duration-700 ease-in-out"
           style={{ opacity: i === current ? 1 : 0 }}
         >
@@ -77,6 +77,7 @@ const HeroSlideshow = () => {
               loop
               muted
               playsInline
+              preload="auto"
             />
           ) : (
             <img
@@ -85,7 +86,9 @@ const HeroSlideshow = () => {
               className="w-full h-full object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/40 to-transparent" />
+          {!isVideo(slide.image) && (
+            <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/20 to-transparent" />
+          )}
         </div>
       ))}
 
