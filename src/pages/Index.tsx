@@ -7,10 +7,6 @@ import ScrollReveal from "@/components/animations/ScrollReveal";
 import ProductImageHover from "@/components/ProductImageHover";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
-import model1 from "@/assets/model-1.png";
-import model2 from "@/assets/model-2.png";
-import model3 from "@/assets/model-3.png";
-import model4 from "@/assets/model-4.png";
 
 interface Product {
   id: string;
@@ -22,8 +18,6 @@ interface Product {
   in_stock: boolean;
   product_images: { id: string; image_url: string }[];
 }
-
-const FALLBACK_CATEGORY_IMAGES = [model1, model2, model3, model4];
 
 interface Category {
   id: string;
@@ -103,7 +97,7 @@ const Index = () => {
       {/* ── 3-COLUMN EDITORIAL PHOTO GRID ── */}
       <section className="bg-background">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
-          {(editorialImages.length > 0 ? editorialImages.slice(0, 4) : [model1, model2, model3]).slice(0, 4).map((img, i) => (
+          {editorialImages.slice(0, 4).map((img, i) => (
             <Link key={i} to="/shop" className="block overflow-hidden group relative">
               <div className="aspect-[3/4] overflow-hidden">
                 <img src={img} alt={`Collection ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
@@ -144,7 +138,7 @@ const Index = () => {
               </div>
             ) : (
               <div className="text-center py-16 text-muted-foreground">
-                <p className="text-sm">No categories yet. Add items via the Admin panel → Section Images → Category Tiles.</p>
+                <p className="text-sm">New categories coming soon.</p>
               </div>
             );
           })()}
@@ -209,7 +203,7 @@ const Index = () => {
             </div>
           ) : (
             <div className="text-center py-16 text-muted-foreground">
-              <p className="text-sm">No products yet. Add products via the Admin panel.</p>
+              <p className="text-sm">New arrivals coming soon.</p>
             </div>
           )}
 
@@ -227,7 +221,7 @@ const Index = () => {
 
       {/* ── FULL-WIDTH BANNER ── */}
       <section className="relative h-[55vh] md:h-[65vh] overflow-hidden">
-        <img src={bannerImage || model4} alt="Premium Collection" className="w-full h-full object-cover" />
+        {bannerImage && <img src={bannerImage} alt="Premium Collection" className="w-full h-full object-cover" />}
         <div className="absolute inset-0 bg-background/75 flex flex-col items-center justify-center text-center px-4">
           <ScrollReveal animation="fade-up">
             <p className="text-gold text-[10px] tracking-[0.5em] uppercase mb-4">Bespoke Tailoring</p>

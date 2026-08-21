@@ -116,7 +116,7 @@ const Auth = () => {
         <Card className="w-full max-w-md mx-4">
           <CardHeader>
             <CardTitle className="text-2xl font-heading text-center">
-              {isSignUp ? "Create Account" : "Admin Login"}
+              {isSignUp ? "Create Account" : "Sign In"}
             </CardTitle>
           </CardHeader>
           <CardContent>
