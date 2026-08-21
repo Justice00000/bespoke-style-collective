@@ -29,11 +29,8 @@ const Footer = () => {
       <div className="container mx-auto py-16 px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-center md:text-left">
           {/* Brand */}
-          <div className="space-y-5 flex flex-col items-center md:items-start">
-            <img src={logo} alt="Twentiies" className="h-16 w-auto" />
-            <p className="text-xs text-muted-foreground leading-relaxed tracking-wide">
-              {t("footerTagline")}
-            </p>
+          <div className="flex flex-col items-center md:items-start">
+            <img src={logo} alt="Twentiies" className="h-32 md:h-40 w-auto" />
           </div>
 
           {/* Quick Links */}
