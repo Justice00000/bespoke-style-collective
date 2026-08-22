@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import ProductImageHover from "@/components/ProductImageHover";
-import { useLanguage } from "@/contexts/LanguageContext";
+
 import { supabase } from "@/integrations/supabase/client";
 
 interface Product {
