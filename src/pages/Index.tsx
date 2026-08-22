@@ -258,22 +258,14 @@ const Index = () => {
               Every garment begins with your measurements and ends with a fit that is unmistakably yours — cut, sewn, and finished by hand in Kigali.
             </p>
 
-            {/* CTA pair */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-              <Link
-                to="/order"
-                className="inline-flex items-center gap-2 bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300"
-              >
-                Order Now
-                <ArrowRight size={13} />
-              </Link>
-              <Link
-                to="/shop"
-                className="inline-flex items-center gap-2 border border-foreground/30 text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:border-gold hover:text-gold transition-all duration-300"
-              >
-                Explore Collection
-              </Link>
-            </div>
+            {/* CTA */}
+            <Link
+              to="/order"
+              className="inline-flex items-center gap-2 bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300"
+            >
+              Order Now
+              <ArrowRight size={13} />
+            </Link>
           </ScrollReveal>
         </div>
       </section>
