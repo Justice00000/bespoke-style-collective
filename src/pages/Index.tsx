@@ -207,15 +207,6 @@ const Index = () => {
             </div>
           )}
 
-          <ScrollReveal animation="fade-up" delay={200} className="text-center mt-12">
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 border border-foreground text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-accent hover:text-accent-foreground transition-all duration-300 group"
-            >
-              View All Products
-              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </ScrollReveal>
         </div>
       </section>
 
