@@ -36,8 +36,7 @@ const Checkout = () => {
   });
 
   const formatPrice = (price: number) => {
-    const item = items[0];
-    const currency = item?.category?.includes("RWF") ? "RWF" : "₦";
+    const currency = items[0]?.currency === "RWF" ? "RWF " : "₦";
     return `${currency}${price.toLocaleString()}`;
   };
 
