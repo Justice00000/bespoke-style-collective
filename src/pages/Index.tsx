@@ -32,7 +32,6 @@ interface SectionImage {
 }
 
 const Index = () => {
-  const { t } = useLanguage();
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
