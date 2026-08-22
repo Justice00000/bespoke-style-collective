@@ -219,18 +219,61 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── FULL-WIDTH BANNER ── */}
-      <section className="relative h-[55vh] md:h-[65vh] overflow-hidden">
-        {bannerImage && <img src={bannerImage} alt="Premium Collection" className="w-full h-full object-cover" />}
-        <div className="absolute inset-0 bg-background/75 flex flex-col items-center justify-center text-center px-4">
+      {/* ── FULL-WIDTH EDITORIAL BANNER ── */}
+      <section className="relative overflow-hidden bg-secondary">
+        {/* Optional uploaded banner image */}
+        {bannerImage && (
+          <img src={bannerImage} alt="Premium Collection" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        )}
+        {/* Decorative giant monogram watermark */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center select-none overflow-hidden">
+          <span className="font-heading font-extrabold text-foreground/[0.04] text-[42vw] md:text-[30vw] leading-none tracking-tighter">
+            TT
+          </span>
+        </div>
+        {/* Subtle gold corner accents */}
+        <div className="pointer-events-none absolute top-8 left-8 md:top-12 md:left-16 w-12 h-12 border-t border-l border-gold/40" />
+        <div className="pointer-events-none absolute top-8 right-8 md:top-12 md:right-16 w-12 h-12 border-t border-r border-gold/40" />
+        <div className="pointer-events-none absolute bottom-8 left-8 md:bottom-12 md:left-16 w-12 h-12 border-b border-l border-gold/40" />
+        <div className="pointer-events-none absolute bottom-8 right-8 md:bottom-12 md:right-16 w-12 h-12 border-b border-r border-gold/40" />
+
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-24 md:py-36 max-w-3xl mx-auto">
           <ScrollReveal animation="fade-up">
-            <p className="text-gold text-[10px] tracking-[0.5em] uppercase mb-4">Bespoke Tailoring</p>
-            <h2 className="text-3xl md:text-5xl font-heading font-semibold text-foreground mb-8 max-w-2xl leading-tight">
-              Crafted to Your Exact Measurements
+            {/* Eyebrow with flanking rules */}
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <span className="hidden sm:block h-px w-12 bg-gold/50" />
+              <p className="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase font-medium">Bespoke Tailoring</p>
+              <span className="hidden sm:block h-px w-12 bg-gold/50" />
+            </div>
+
+            {/* Pull-quote headline */}
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-heading font-semibold text-foreground leading-[1.1] mb-6">
+              Crafted to Your
+              <br />
+              <span className="italic font-light text-foreground/80">Exact Measurements</span>
             </h2>
-            <Link to="/order" className="inline-block bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300">
-              Order Now
-            </Link>
+
+            {/* Supporting copy */}
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto mb-10">
+              Every garment begins with your measurements and ends with a fit that is unmistakably yours — cut, sewn, and finished by hand in Kigali.
+            </p>
+
+            {/* CTA pair */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+              <Link
+                to="/order"
+                className="inline-flex items-center gap-2 bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300"
+              >
+                Order Now
+                <ArrowRight size={13} />
+              </Link>
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-2 border border-foreground/30 text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:border-gold hover:text-gold transition-all duration-300"
+              >
+                Explore Collection
+              </Link>
+            </div>
           </ScrollReveal>
         </div>
       </section>
