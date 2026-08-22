@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import ProductImageHover from "@/components/ProductImageHover";
-import { useLanguage } from "@/contexts/LanguageContext";
+
 import { supabase } from "@/integrations/supabase/client";
 
 interface Product {
@@ -32,7 +32,6 @@ interface SectionImage {
 }
 
 const Index = () => {
-  const { t } = useLanguage();
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
@@ -207,15 +206,6 @@ const Index = () => {
             </div>
           )}
 
-          <ScrollReveal animation="fade-up" delay={200} className="text-center mt-12">
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 border border-foreground text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-accent hover:text-accent-foreground transition-all duration-300 group"
-            >
-              View All Products
-              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </ScrollReveal>
         </div>
       </section>
 
@@ -295,28 +285,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── CTA STRIP ── */}
-      <section className="py-16 md:py-24 bg-secondary text-foreground text-center">
-        <ScrollReveal animation="fade-up">
-          <div className="container px-4">
-            <p className="text-gold text-[10px] tracking-[0.5em] uppercase mb-4">Get Started</p>
-            <h2 className="text-2xl md:text-4xl font-heading font-semibold mb-8">Ready to Define Your Style?</h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/order" className="inline-block bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300">
-                {t("orderNow")}
-              </Link>
-              <a
-                href="https://wa.me/250792417246"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border border-foreground/30 text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:border-gold hover:text-gold transition-all duration-300"
-              >
-                Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-        </ScrollReveal>
-      </section>
     </Layout>
   );
 };
