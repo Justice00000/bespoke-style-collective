@@ -101,6 +101,7 @@ const ProductDetail = () => {
       name: product.name,
       category: product.category,
       price: product.price,
+      currency: product.currency,
       image_url: product.image_url,
       size: selectedSize || undefined,
     });

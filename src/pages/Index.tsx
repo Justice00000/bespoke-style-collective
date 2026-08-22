@@ -83,7 +83,7 @@ const Index = () => {
   }, []);
 
   const formatPrice = (price: number, currency: string) => {
-    const symbol = currency === "RWF" ? "RF " : "₦";
+    const symbol = currency === "RWF" ? "RWF " : "₦";
     return `${symbol}${price.toLocaleString()}`;
   };
 

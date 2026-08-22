@@ -10,7 +10,10 @@ const Cart = () => {
   const { items, removeItem, updateQuantity, clearCart, totalPrice } = useCart();
   const { toast } = useToast();
 
-  const formatPrice = (price: number) => `₦${price.toLocaleString()}`;
+  const formatPrice = (price: number, currency?: string) => {
+    const symbol = currency === "RWF" ? "RWF " : "₦";
+    return `${symbol}${price.toLocaleString()}`;
+  };
 
   const handleCheckout = () => {
     if (items.length === 0) {
@@ -83,7 +86,7 @@ const Cart = () => {
                       {item.size && (
                         <p className="text-xs md:text-sm text-muted-foreground">Size: {item.size}</p>
                       )}
-                      <p className="text-gold font-medium mt-1 text-sm md:text-base">{formatPrice(item.price)}</p>
+                      <p className="text-gold font-medium mt-1 text-sm md:text-base">{formatPrice(item.price, item.currency)}</p>
                       
                       {/* Mobile quantity controls */}
                       <div className="flex items-center justify-between mt-2 md:hidden">
@@ -144,7 +147,7 @@ const Cart = () => {
                 <div className="flex justify-between items-center text-base md:text-lg mb-4">
                   <span className="font-medium">Total</span>
                   <span className="font-heading font-semibold text-gold text-lg md:text-xl">
-                    {formatPrice(totalPrice)}
+                    {formatPrice(totalPrice, items[0]?.currency)}
                   </span>
                 </div>
                 <div className="flex flex-col gap-3">
