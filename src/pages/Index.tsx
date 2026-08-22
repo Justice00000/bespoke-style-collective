@@ -286,28 +286,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── CTA STRIP ── */}
-      <section className="py-16 md:py-24 bg-secondary text-foreground text-center">
-        <ScrollReveal animation="fade-up">
-          <div className="container px-4">
-            <p className="text-gold text-[10px] tracking-[0.5em] uppercase mb-4">Get Started</p>
-            <h2 className="text-2xl md:text-4xl font-heading font-semibold mb-8">Ready to Define Your Style?</h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/order" className="inline-block bg-gold text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:bg-gold/90 transition-colors duration-300">
-                {t("orderNow")}
-              </Link>
-              <a
-                href="https://wa.me/250792417246"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border border-foreground/30 text-foreground text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-3.5 hover:border-gold hover:text-gold transition-all duration-300"
-              >
-                Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-        </ScrollReveal>
-      </section>
     </Layout>
   );
 };
