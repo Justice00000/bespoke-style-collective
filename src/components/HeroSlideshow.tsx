@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -61,7 +62,7 @@ const HeroSlideshow = () => {
   }, [next]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-background">
+    <div className="absolute inset-0 overflow-hidden bg-secondary">
       {/* Slides */}
       {slides.map((slide, i) => (
         <div
@@ -87,20 +88,47 @@ const HeroSlideshow = () => {
             />
           )}
           {!isVideo(slide.image) && (
-            <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/25 to-transparent" />
           )}
         </div>
       ))}
 
-      {/* Text overlay bottom-left */}
-      <div className="absolute bottom-16 left-8 md:left-16 max-w-sm z-10">
-        <p
-          className="text-foreground text-sm md:text-base font-medium tracking-widest uppercase leading-relaxed transition-all duration-500"
-          key={current}
-          style={{ animation: "fadeSlideUp 0.6s ease-out both" }}
-        >
-          {slides[current]?.tagline}
-        </p>
+      {/* Pebona-style content block — left aligned, staggered entrance */}
+      <div className="absolute inset-0 z-10 flex items-center pointer-events-none">
+        <div className="container w-full px-6 md:px-16">
+          <div key={current} className="max-w-xl pointer-events-auto">
+            <div
+              className="flex items-center gap-3 mb-5"
+              style={{ animation: "fadeSlideUp 0.5s ease-out both" }}
+            >
+              <span className="bg-accent text-accent-foreground text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5">
+                New Season
+              </span>
+              <span className="text-[10px] md:text-[11px] tracking-[0.25em] uppercase text-foreground/70">
+                Handcrafted in Kigali
+              </span>
+            </div>
+            <h1
+              className="text-3xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[1.05] mb-5"
+              style={{ animation: "fadeSlideUp 0.6s ease-out 0.1s both" }}
+            >
+              {slides[current]?.tagline || "Twentiies Tailored"}
+            </h1>
+            <p
+              className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-md mb-8"
+              style={{ animation: "fadeSlideUp 0.6s ease-out 0.2s both" }}
+            >
+              Bespoke tailoring and ready-made pieces — cut, sewn and finished by hand for the modern man.
+            </p>
+            <Link
+              to="/shop"
+              className="inline-block bg-foreground text-background text-[11px] font-bold tracking-[0.3em] uppercase px-10 py-4 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors duration-300"
+              style={{ animation: "fadeSlideUp 0.6s ease-out 0.3s both" }}
+            >
+              Shop Now
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Prev/Next Arrows */}
@@ -119,14 +147,14 @@ const HeroSlideshow = () => {
         <ChevronRight size={32} strokeWidth={1.5} />
       </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-6 right-8 flex gap-2 z-20">
+      {/* Dots — centered, Pebona style */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
-            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-              i === current ? "bg-gold w-6" : "bg-foreground/50"
+            className={`h-2 rounded-full transition-all duration-300 ${
+              i === current ? "bg-accent w-6" : "bg-foreground/30 w-2 hover:bg-foreground/50"
             }`}
             aria-label={`Go to slide ${i + 1}`}
           />
