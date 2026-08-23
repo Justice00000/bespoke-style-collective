@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ShoppingCart, ChevronLeft, ChevronRight } from "lucide-react";
+import { ShoppingCart, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -75,8 +75,8 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Main Navbar — glass-morphism effect on scroll */}
-      <nav
+      {/* Header — Pebona layout: search left / centered logo / actions right, nav row below */}
+      <div
         className={cn(
           "transition-all duration-500 ease-out",
           scrolled
@@ -85,58 +85,36 @@ const Navbar = () => {
         )}
       >
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link to="/" className="flex items-center flex-shrink-0 group">
+          <div className="relative flex items-center justify-between h-16 md:h-20">
+            {/* Left — search (desktop) */}
+            <div className="hidden lg:flex items-center">
+              <Link
+                to="/shop"
+                className="p-2 text-background/70 hover:text-accent transition-colors duration-300"
+                aria-label="Search the store"
+              >
+                <Search className="w-5 h-5" />
+              </Link>
+            </div>
+
+            {/* Logo — left on mobile, centered on desktop */}
+            <Link
+              to="/"
+              className="flex items-center flex-shrink-0 group lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            >
               <img
                 src={logo}
                 alt="Twentiies"
                 className={cn(
                   "w-auto transition-all duration-500",
-                  scrolled ? "h-20 md:h-24" : "h-28 md:h-32"
+                  scrolled ? "h-14 md:h-16" : "h-20 md:h-24"
                 )}
               />
             </Link>
 
-            {/* Desktop Nav Links — centered with animated underlines */}
-            <div className="hidden lg:flex items-center gap-1 flex-1 justify-center">
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
-                const isHovered = hoveredLink === link.path;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onMouseEnter={() => setHoveredLink(link.path)}
-                    onMouseLeave={() => setHoveredLink(null)}
-                    className="relative px-4 py-2 group"
-                  >
-                    <span
-                      className={cn(
-                        "text-[11px] font-semibold tracking-[0.25em] uppercase transition-colors duration-300",
-                        isActive ? "text-accent" : "text-background/70 group-hover:text-background"
-                      )}
-                    >
-                      {link.name}
-                    </span>
-                    {/* Animated underline */}
-                    <span
-                      className={cn(
-                        "absolute bottom-0 left-1/2 h-[2px] bg-accent rounded-full transition-all duration-400 ease-out",
-                        isActive || isHovered
-                          ? "w-3/4 -translate-x-1/2 opacity-100"
-                          : "w-0 -translate-x-1/2 opacity-0"
-                      )}
-                    />
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Right Actions — desktop */}
-            <div className="hidden lg:flex items-center gap-3">
+            {/* Right — actions */}
+            <div className="flex items-center gap-1 ml-auto">
               <LanguageToggle />
-              {/* Cart with badge */}
               <Link to="/cart" className="relative p-2 text-background/70 hover:text-accent transition-colors duration-300 group">
                 <ShoppingCart className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
                 {totalItems > 0 && (
@@ -145,22 +123,10 @@ const Navbar = () => {
                   </span>
                 )}
               </Link>
-            </div>
-
-            {/* Mobile Actions */}
-            <div className="lg:hidden flex items-center gap-1">
-              <LanguageToggle />
-              <Link to="/cart" className="relative p-2 text-background/70 hover:text-accent transition-colors">
-                <ShoppingCart className="w-5 h-5" />
-                {totalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-accent text-accent-foreground text-[9px] font-bold rounded-full flex items-center justify-center px-1">
-                    {totalItems}
-                  </span>
-                )}
-              </Link>
+              {/* Mobile burger */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 text-background/70 hover:text-accent transition-colors relative"
+                className="lg:hidden p-2 text-background/70 hover:text-accent transition-colors relative"
                 aria-label="Toggle menu"
               >
                 <div className="relative w-5 h-5 flex items-center justify-center">
@@ -181,7 +147,44 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-      </nav>
+
+        {/* Nav row — desktop, centered below header like Pebona */}
+        <div className="hidden lg:block border-t border-background/10">
+          <nav className="container mx-auto px-6 flex items-center justify-center gap-1 h-12">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              const isHovered = hoveredLink === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onMouseEnter={() => setHoveredLink(link.path)}
+                  onMouseLeave={() => setHoveredLink(null)}
+                  className="relative px-5 py-2 group"
+                >
+                  <span
+                    className={cn(
+                      "text-[11px] font-semibold tracking-[0.25em] uppercase transition-colors duration-300",
+                      isActive ? "text-accent" : "text-background/70 group-hover:text-background"
+                    )}
+                  >
+                    {link.name}
+                  </span>
+                  {/* Animated underline */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 left-1/2 h-[2px] bg-accent rounded-full transition-all duration-400 ease-out",
+                      isActive || isHovered
+                        ? "w-3/4 -translate-x-1/2 opacity-100"
+                        : "w-0 -translate-x-1/2 opacity-0"
+                    )}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
 
       {/* Mobile Full-Screen Overlay Menu */}
       <div
