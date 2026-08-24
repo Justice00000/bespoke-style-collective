@@ -131,35 +131,37 @@ const HeroSlideshow = () => {
         </div>
       </div>
 
-      {/* Prev/Next Arrows */}
-      <button
-        onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-foreground hover:text-gold transition-colors"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft size={32} strokeWidth={1.5} />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-foreground hover:text-gold transition-colors"
-        aria-label="Next slide"
-      >
-        <ChevronRight size={32} strokeWidth={1.5} />
-      </button>
-
-      {/* Dots — centered, Pebona style */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-        {slides.map((_, i) => (
+      {/* Prev/Next Arrows + Dots — only when multiple slides */}
+      {slides.length > 1 && (
+        <>
           <button
-            key={i}
-            onClick={() => goTo(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === current ? "bg-accent w-6" : "bg-foreground/30 w-2 hover:bg-foreground/50"
-            }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
-      </div>
+            onClick={prev}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-foreground hover:text-gold transition-colors"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft size={32} strokeWidth={1.5} />
+          </button>
+          <button
+            onClick={next}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-foreground hover:text-gold transition-colors"
+            aria-label="Next slide"
+          >
+            <ChevronRight size={32} strokeWidth={1.5} />
+          </button>
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === current ? "bg-accent w-6" : "bg-foreground/30 w-2 hover:bg-foreground/50"
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 };

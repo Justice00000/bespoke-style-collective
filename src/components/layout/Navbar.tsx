@@ -107,7 +107,7 @@ const Navbar = () => {
                 alt="Twentiies"
                 className={cn(
                   "w-auto transition-all duration-500",
-                  scrolled ? "h-14 md:h-16" : "h-20 md:h-24"
+                  scrolled ? "h-16 md:h-20" : "h-24 md:h-28"
                 )}
               />
             </Link>
