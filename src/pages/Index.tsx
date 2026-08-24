@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ShoppingCart } from "lucide-react";
+import { ArrowRight, ShoppingCart, Eye } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import ScrollReveal from "@/components/animations/ScrollReveal";
@@ -30,6 +30,13 @@ interface SectionImage {
   alt_text: string | null;
   section_id: string;
 }
+
+const PERKS = [
+  { title: "Free Consultation", desc: "Free on all custom orders" },
+  { title: "Easy Returns", desc: "7-day return window" },
+  { title: "Online Support", desc: "WhatsApp us anytime" },
+  { title: "Deals & Promotions", desc: "Seasonal offers & savings" },
+];
 
 const Index = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -93,43 +100,46 @@ const Index = () => {
         <HeroSlideshow />
       </section>
 
-      {/* ── 3-COLUMN EDITORIAL PHOTO GRID ── */}
-      <section className="bg-background">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
-          {editorialImages.slice(0, 4).map((img, i) => (
-            <Link key={i} to="/shop" className="block overflow-hidden group relative">
-              <div className="aspect-[3/4] overflow-hidden">
-                <img src={img} alt={`Collection ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                <div className="absolute inset-0 bg-background/0 group-hover:bg-background/20 transition-all duration-500" />
+      {/* ── PERKS STRIP — Pebona service columns ── */}
+      <section className="bg-background border-b border-border">
+        <div className="container px-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+            {PERKS.map((perk) => (
+              <div key={perk.title} className="bg-background text-center py-8 md:py-10 px-4">
+                <h3 className="text-sm md:text-base font-heading font-bold text-foreground mb-1">
+                  {perk.title}
+                </h3>
+                <p className="text-xs md:text-sm text-muted-foreground">{perk.desc}</p>
               </div>
-            </Link>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── CATEGORY TILES ── */}
-      <section className="py-16 md:py-24 bg-background">
+      {/* ── PROMO TILES — Pebona category banners ── */}
+      <section className="py-14 md:py-20 bg-background">
         <div className="container px-4">
-          <ScrollReveal animation="fade-up" className="text-center mb-10 md:mb-14">
-            <p className="text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-3">Explore</p>
-            <h2 className="text-2xl md:text-4xl font-heading font-semibold text-foreground">Shop by Category</h2>
-          </ScrollReveal>
-
           {(() => {
-            const catImages = (sectionImages["category_tiles"] || []).slice(0, 4);
+            const catImages = (sectionImages["category_tiles"] || []).slice(0, 3);
             return catImages.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {catImages.map((img, i) => (
                   <ScrollReveal key={img.id} animation="fade-up" delay={i * 100}>
-                    <Link to="/shop" className="group block">
-                      <div className="relative overflow-hidden aspect-[3/4] bg-muted">
-                        <img src={img.image_url} alt={img.alt_text || "Category"} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-background/25 group-hover:bg-background/50 transition-all duration-500" />
-                        {img.alt_text && (
-                          <div className="absolute bottom-0 left-0 right-0 p-4">
-                            <h3 className="text-foreground text-[11px] font-bold tracking-[0.3em] uppercase">{img.alt_text}</h3>
-                          </div>
-                        )}
+                    <Link to="/shop" className="group relative block overflow-hidden bg-secondary aspect-[4/5]">
+                      <img
+                        src={img.image_url}
+                        alt={img.alt_text || "Collection"}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-transparent to-transparent transition-opacity duration-500" />
+                      {/* Pebona-style top-left label */}
+                      <div className="absolute top-7 left-7 right-7">
+                        <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-background/90 mb-1.5">
+                          Collection
+                        </p>
+                        <h3 className="text-xl md:text-2xl font-heading font-bold text-background leading-tight">
+                          {img.alt_text || "Shop Now"}
+                        </h3>
                       </div>
                     </Link>
                   </ScrollReveal>
@@ -144,14 +154,13 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── TRENDING STOCK ── */}
-      <section className="py-16 md:py-24 bg-secondary border-t border-border">
+      {/* ── TRENDING STOCK — Pebona product cards ── */}
+      <section className="py-14 md:py-20 bg-secondary border-t border-border">
         <div className="container px-4">
           <ScrollReveal animation="fade-up" className="text-center mb-10 md:mb-14">
-            <p className="text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-3">Most Popular</p>
-            <h2 className="text-2xl md:text-4xl font-heading font-semibold text-foreground">Trending Stock</h2>
+            <h2 className="text-2xl md:text-4xl font-heading font-semibold text-foreground">New Trending Products</h2>
             <p className="text-muted-foreground mt-3 text-sm max-w-md mx-auto">
-              Discover the most popular items everyone is buying right now.
+              Discover the most popular pieces everyone is wearing right now.
             </p>
           </ScrollReveal>
 
@@ -177,21 +186,26 @@ const Index = () => {
                         additionalImages={product.product_images}
                         alt={product.name}
                       />
-                      {/* Sale badge */}
+                      {/* New badge */}
                       <div className="absolute top-3 left-3 z-10">
-                        <span className="bg-accent text-accent-foreground text-[9px] font-bold tracking-widest px-2 py-1 uppercase">Sale</span>
+                        <span className="bg-accent text-accent-foreground text-[9px] font-bold tracking-widest px-2 py-1 uppercase">New</span>
                       </div>
-                      {/* Quick add */}
+                      {/* Pebona-style hover action icons */}
                       <div
-                        className="absolute bottom-0 left-0 right-0 bg-secondary transition-transform duration-300 ease-out z-10"
+                        className="absolute bottom-0 left-0 right-0 bg-background/95 backdrop-blur transition-transform duration-300 ease-out z-10"
                         style={{ transform: hoveredProduct === product.id ? "translateY(0)" : "translateY(100%)" }}
                       >
-                        <div className="w-full py-3 text-foreground text-[10px] font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2">
-                          <ShoppingCart size={12} /> Add to Cart
+                        <div className="flex items-center justify-center gap-3 py-3">
+                          <span className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors duration-300">
+                            <ShoppingCart size={14} />
+                          </span>
+                          <span className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors duration-300">
+                            <Eye size={14} />
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <div>
+                    <div className="text-center">
                       <p className="text-[9px] tracking-widest uppercase text-muted-foreground mb-0.5">{product.category}</p>
                       <h3 className="text-sm font-semibold text-foreground font-heading leading-tight mb-1 truncate">{product.name}</h3>
                       <p className="text-sm font-bold text-foreground">{formatPrice(product.price, product.currency)}</p>
@@ -284,6 +298,22 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* ── EDITORIAL GALLERY STRIP ── */}
+      {editorialImages.length > 0 && (
+        <section className="bg-background">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+            {editorialImages.slice(0, 4).map((img, i) => (
+              <Link key={i} to="/shop" className="block overflow-hidden group relative">
+                <div className="aspect-[3/4] overflow-hidden">
+                  <img src={img} alt={`Collection ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-background/0 group-hover:bg-background/20 transition-all duration-500" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
     </Layout>
   );
