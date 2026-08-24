@@ -93,10 +93,13 @@ const HeroSlideshow = () => {
         </div>
       ))}
 
-      {/* Pebona-style content block — left aligned, staggered entrance */}
+      {/* Pebona-style content block — left aligned, frosted panel for readability */}
       <div className="absolute inset-0 z-10 flex items-center pointer-events-none">
         <div className="container w-full px-6 md:px-16">
-          <div key={current} className="max-w-xl pointer-events-auto">
+          <div
+            key={current}
+            className="max-w-xl pointer-events-auto bg-background/80 backdrop-blur-md px-6 py-8 md:px-10 md:py-12 border-l-2 border-accent shadow-[0_8px_40px_-12px_hsl(var(--foreground)/0.25)]"
+          >
             <div
               className="flex items-center gap-3 mb-5"
               style={{ animation: "fadeSlideUp 0.5s ease-out both" }}
